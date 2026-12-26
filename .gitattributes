@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.gif binary
+*.png binary
+dist/** linguist-generated
+docs/thumbs/** linguist-generated

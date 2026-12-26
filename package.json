@@ -1,0 +1,14 @@
+{
+  "name": "world-patterns",
+  "version": "1.0.0",
+  "description": "Traditional patterns from around the world, as code. They draw themselves the way the craft makes them.",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:pataninwichianploed-sudo/world-patterns",
+  "bin": { "world-patterns": "cli.mjs" },
+  "exports": { ".": "./src/index.mjs", "./shapes": "./src/shapes.mjs", "./css": "./dist/world-patterns.css" },
+  "files": ["cli.mjs", "src", "dist", "SKILL.md"],
+  "engines": { "node": ">=20" },
+  "scripts": { "build": "node tools/build.mjs", "test": "node --test", "seams": "node tools/seams.mjs" },
+  "keywords": ["patterns", "svg", "css", "background", "textile", "tiles", "claude-skill"]
+}

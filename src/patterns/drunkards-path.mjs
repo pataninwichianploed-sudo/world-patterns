@@ -1,0 +1,5 @@
+import { fill, line, rect } from '../shapes.mjs';
+const s = 48, q = s * .68, draw = [], plan = ['1b 0d 0c 1a', '0d 1b 1a 0c', '0a 1c 1d 0b', '1c 0a 0b 1d'].map(r => r.split(' '));
+const f = n => Math.round(n * 100) / 100;
+plan.forEach((row, j) => row.forEach(([dark, k], i) => { const x = i * s, y = j * s; if (+dark) draw.push(line(rect(x, y, s, s), 1, .6, { fill: 1 })); const [cx, cy, u, v] = { a: [x, y, 1, 1], b: [x + s, y, -1, 1], c: [x + s, y + s, -1, -1], d: [x, y + s, 1, -1] }[k]; draw.push(line(`M${cx} ${cy}L${f(cx + u * q)} ${cy}A${f(q)} ${f(q)} 0 0 ${u * v > 0 ? 1 : 0} ${cx} ${f(cy + v * q)}Z`, +dark ? 0 : 1, .8, { fill: +dark ? 0 : 1, step: 1 })); }));
+export default { id: 'drunkards-path', name: 'Drunkard\'s path', native: 'Drunkard\'s path', origin: 'United States', region: 'Americas', craft: 'quilting', make: 'lay', w: 4 * s, h: 4 * s, palette: ['#f4ead7', '#23486b'], about: 'One curved patch, used sixteen times and turned each way, so the path staggers across the quilt.', source: 'https://en.wikipedia.org/wiki/Patchwork', draw };

@@ -1,0 +1,3 @@
+import { line, path } from '../shapes.mjs';
+const w = 96, b = 22, cols = [1, 2, 3, 4, 5], draw = cols.map((c, i) => { const y = i * b, k = w / 2; return line(path([[-12, y - 12 + k], [0, y + k], [k, y], [w, y + k], [w + 12, y + k - 12]].map(([x, z], n) => n === 0 ? [-12, y + k - 12] : [x, z])), c, 9, { step: i, miter: true, cap: false }); });
+export default { id: 'leheriya', name: 'Leheriya', native: 'लहरिया', origin: 'Rajasthan, India', region: 'South Asia', craft: 'resist dyeing', make: 'draw', w: w, h: cols.length * b, palette: ['#fff3da', '#e4576b', '#f29b38', '#f6d04d', '#3f9c8f', '#3a5fa0'], about: 'Cloth is rolled on the diagonal and tied, so the dye makes waves.', source: 'https://en.wikipedia.org/wiki/Leheria', draw };

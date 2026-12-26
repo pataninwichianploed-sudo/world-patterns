@@ -1,0 +1,4 @@
+import { cells, grid } from '../shapes.mjs';
+const rows = grid(26, 26, (i, j) => { const x = Math.abs(i - 13), y = Math.abs(j - 13), a = Math.min(x, y), b = Math.max(x, y); if (a >= 1 && a <= 4 && b > a && b <= a + 4) return b === a + 1 ? 'c' : 'a'; const u = 13 - x, v = 13 - y, d = u + v; return d <= 1 ? 'b' : d === 3 || d === 4 ? 'a' : d === 6 && u && v ? 'c' : !x && !y ? 'b' : (a === 0 && b === 10) ? 'b' : '.'; });
+const draw = cells(rows, { a: 1, b: 2, c: 3 }, 7, { kind: 'cross' });
+export default { id: 'tatreez', name: 'Tatreez', native: 'تطريز', origin: 'Palestine', region: 'Middle East', craft: 'cross-stitch embroidery', make: 'stitch', w: 26 * 7, h: 26 * 7, palette: ['#17161a', '#c81e3a', '#f0c44c', '#3f8f6b'], about: 'Counted cross-stitch, mostly in red silk, used on the chest and sleeves of dresses.', source: 'https://en.wikipedia.org/wiki/Palestinian_traditional_costumes', draw };

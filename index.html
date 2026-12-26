@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Patterns</title>
+<meta name="description" content="Traditional patterns from around the world, as code. They draw themselves the way the craft makes them.">
+<meta property="og:title" content="World Patterns">
+<meta property="og:description" content="Traditional patterns from around the world, as code. Copy the CSS or SVG.">
+<meta property="og:image" content="https://pataninwichianploed-sudo.github.io/world-patterns/docs/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="dist/svg/seigaiha.svg">
+<style>
+:root{--ink:#1c1a17;--soft:#6a645a;--paper:#f8f5ef;--rule:#d9d2c5;--card:#fffdf9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+a{color:inherit}button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid #1f6fb2;outline-offset:2px}
+.hero{position:relative;height:min(72vh,640px);min-height:420px;overflow:hidden;background:#1c1a17}
+#stage svg{position:absolute;inset:0;width:100%;height:100%}
+.plate{position:absolute;left:clamp(16px,4vw,56px);bottom:clamp(16px,4vw,48px);background:var(--card);padding:22px 26px;width:min(430px,calc(100% - 32px))}
+h1{font:600 clamp(32px,5vw,48px)/1.05 Georgia,"Times New Roman",serif;margin:0 0 10px;text-wrap:balance}
+.plate p{margin:0 0 14px}.now{font-size:14px;color:var(--soft);border-top:1px solid var(--rule);padding-top:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.now b{color:var(--ink);font-weight:600}
+main{max-width:1320px;margin:0 auto;padding:28px clamp(16px,4vw,56px) 72px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:24px}
+.bar input,.bar select{height:42px;border:1px solid var(--rule);background:var(--card);padding:0 12px;border-radius:3px}.bar input{flex:1 1 220px;min-width:0}
+#count{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:26px 22px}
+.card{border:0;background:none;padding:0;text-align:left;cursor:pointer;display:block;width:100%}
+.swatch{display:block;height:180px;overflow:hidden;position:relative}.swatch svg{position:absolute;inset:0;width:100%;height:100%}
+.card strong{display:block;font:600 19px/1.3 Georgia,serif;margin-top:10px}.card span.o{display:block;color:var(--soft);font-size:14px}
+.btn{border:1px solid var(--ink);background:none;padding:8px 14px;border-radius:3px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.4}.btn.main{background:var(--ink);color:var(--paper)}.btn:hover{background:var(--ink);color:var(--paper)}
+dialog{border:0;padding:0;width:min(1040px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--card);color:var(--ink)}dialog::backdrop{background:rgb(20 17 13/.72)}
+.big{height:min(46vh,420px);position:relative;overflow:hidden}.big svg{position:absolute;inset:0;width:100%;height:100%}
+.info{padding:22px 26px 26px;display:grid;gap:22px;grid-template-columns:1fr 1fr}.info>*{min-width:0}.info h2{font:600 28px/1.2 Georgia,serif;margin:0}.info p{margin:8px 0}.meta{color:var(--soft);font-size:15px}
+.cols{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.cols input{width:44px;height:44px;padding:0;border:1px solid var(--rule);background:none;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:8px}label.s{display:flex;gap:10px;align-items:center;margin-bottom:14px;font-size:15px}label.s input{flex:1}
+#done{min-height:24px;margin:10px 0 0;font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--rule);padding:24px clamp(16px,4vw,56px);color:var(--soft);font-size:14px}
+@media(max-width:720px){.info{grid-template-columns:1fr}.big{height:34vh}.hero{height:auto;min-height:0;padding-top:46vh}.plate{position:relative;left:auto;bottom:auto;width:auto;margin:0 16px 16px}}
+</style>
+</head>
+<body>
+<header class="hero"><div id="stage" aria-hidden="true"></div>
+<div class="plate"><h1>World Patterns</h1><p><span id="total">Traditional</span> patterns, written as code. Each one draws itself the way the craft makes it. Copy the CSS or SVG and use it anywhere.</p>
+<p><a class="btn main" href="https://github.com/pataninwichianploed-sudo/world-patterns">GitHub</a></p>
+<div class="now"><span id="now"></span><button class="btn" id="next">Next</button></div></div></header>
+<main><div class="bar"><input id="q" type="search" placeholder="Search name, place or craft" aria-label="Search patterns"><select id="region" aria-label="Region"><option value="">All regions</option></select><span id="count" role="status"></span></div><div id="grid"></div></main>
+<dialog id="dlg" aria-labelledby="name"><div class="big" id="big"></div><div class="info"><div><h2 id="name"></h2><p class="meta" id="meta"></p><p id="about"></p><p class="meta"><a id="source" target="_blank" rel="noopener">Source</a></p></div>
+<div><div class="cols" id="cols"></div><label class="s">Size <input id="scale" type="range" min="0.4" max="2.5" step="0.1" value="1"></label>
+<div class="acts"><button class="btn main" data-do="css">Copy CSS</button><button class="btn" data-do="tile">Copy SVG tile</button><button class="btn" data-do="png">PNG</button><button class="btn" data-do="anim">Animated SVG</button><button class="btn" data-do="replay">Replay</button><button class="btn" data-do="reset">Reset</button><button class="btn" data-do="close">Close</button></div><p id="done" role="status"></p></div></div></dialog>
+<footer>MIT licence. The patterns belong to the people who made them first; every entry names a place and a source. We try to leave out sacred and restricted designs. If we got one wrong, please open an issue.</footer>
+<script type="module">
+import { patterns, find, css, tileSvg, areaSvg } from './src/index.mjs';
+const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)'), stage = $('stage'), dlg = $('dlg');
+$('total').textContent = patterns.length + ' traditional';
+const label = p => p.native === p.name ? p.name : `${p.name} · ${p.native}`;
+// Hero: one pattern after another.
+let turn = ['star-and-cross', 'seigaiha', 'kente', 'celtic-knot', 'prajam-yam', 'zellige', 'bargello', 'asanoha', 'mudmee', 'pajarita'].map(find), k = -1, timer;
+function play() { clearTimeout(timer); const p = turn[k = (k + 1) % turn.length]; stage.innerHTML = areaSvg(p, { width: Math.max(320, stage.parentNode.clientWidth), height: stage.parentNode.clientHeight, scale: 1.35, animate: !calm.matches, seconds: 5, uid: '-hero' }); $('now').replaceChildren(Object.assign(document.createElement('b'), { textContent: p.name }), `, ${p.origin}`); if (!calm.matches) timer = setTimeout(play, 9000); }
+$('next').onclick = play; play();
+document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timer) : calm.matches || (timer = setTimeout(play, 4000)));
+// Grid
+for (const r of [...new Set(patterns.map(p => p.region))].sort()) $('region').add(new Option(r, r));
+const cards = patterns.map(p => {
+  const b = document.createElement('button'), s = document.createElement('span'), n = document.createElement('strong'), o = document.createElement('span');
+  b.className = 'card'; s.className = 'swatch'; o.className = 'o'; n.textContent = p.name; o.textContent = `${p.origin}. ${p.craft[0].toUpperCase()}${p.craft.slice(1)}`;
+  s.style.background = `${p.palette[0]} url("dist/svg/${p.id}.svg")`; b.append(s, n, o); b.onclick = () => { location.hash = p.id; };
+  const go = () => { if (!calm.matches && !s.firstChild) { s.innerHTML = areaSvg(p, { width: s.clientWidth, height: s.clientHeight, animate: true, seconds: 2.4, uid: '-card' }); } }, stop = () => s.replaceChildren();
+  b.onpointerenter = e => e.pointerType === 'mouse' && go(); b.onpointerleave = stop; b.onfocus = () => b.matches(':focus-visible') && go(); b.onblur = stop; $('grid').append(b); return [p, b];
+});
+function filter() { const q = $('q').value.toLowerCase().split(/\s+/).filter(Boolean), r = $('region').value; let n = 0; for (const [p, b] of cards) { const t = `${p.name} ${p.native} ${p.origin} ${p.region} ${p.craft}`.toLowerCase(), ok = (!r || p.region === r) && q.every(w => t.includes(w)); b.style.display = ok ? '' : 'none'; n += ok; } $('count').textContent = n ? `${n} patterns` : 'Nothing matches. Try a country or a craft.'; }
+$('q').oninput = $('region').onchange = filter; filter();
+// One pattern
+let cur, pal, scale;
+const draw = animate => { const b = $('big'); b.innerHTML = areaSvg(cur, { width: b.clientWidth, height: b.clientHeight, palette: pal, scale, animate: animate && !calm.matches, seconds: 4, uid: '-big' }); };
+function swatches() { $('cols').replaceChildren(...pal.map((c, i) => { const e = document.createElement('input'); e.type = 'color'; e.value = c; e.setAttribute('aria-label', `Colour ${i + 1}`); e.oninput = () => { pal[i] = e.value; draw(false); }; return e; })); }
+function show() { let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch {} const p = find(id); if (!p) { if (dlg.open) dlg.close(); return; } cur = p; pal = [...p.palette]; scale = 1; $('scale').value = 1; $('name').textContent = label(p); $('meta').textContent = `${p.origin}. ${p.craft[0].toUpperCase()}${p.craft.slice(1)}.`; $('about').textContent = p.about; $('source').href = p.source; $('done').textContent = ''; if (!dlg.open) dlg.showModal(); swatches(); draw(true); }
+addEventListener('hashchange', show); dlg.addEventListener('close', () => { if (location.hash.length > 1) history.replaceState(null, '', location.pathname + location.search); });
+dlg.onclick = e => { if (e.target === dlg) dlg.close(); }; $('scale').oninput = e => { scale = +e.target.value; draw(false); };
+const save = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+const copy = async (t, what) => { try { await navigator.clipboard.writeText(t); $('done').textContent = `${what} copied.`; } catch { save(new Blob([t], { type: 'text/plain' }), `${cur.id}.txt`); $('done').textContent = 'Copying is blocked here, so it was saved as a file.'; } };
+const act = {
+  css: o => copy(css(cur, o), 'CSS'), tile: o => copy(tileSvg(cur, o), 'SVG tile'), close: () => dlg.close(), replay: () => draw(true),
+  reset: () => { pal = [...cur.palette]; scale = 1; $('scale').value = 1; swatches(); draw(false); },
+  anim: o => { save(new Blob([areaSvg(cur, { ...o, width: 1200, height: 630, animate: true })], { type: 'image/svg+xml' }), `${cur.id}-animated.svg`); $('done').textContent = 'Animated SVG saved.'; },
+  png: async o => { const i = new Image(), u = URL.createObjectURL(new Blob([areaSvg(cur, { ...o, width: 2400, height: 1600 })], { type: 'image/svg+xml' })); i.src = u; await i.decode(); const c = document.createElement('canvas'); c.width = 2400; c.height = 1600; c.getContext('2d').drawImage(i, 0, 0); URL.revokeObjectURL(u); c.toBlob(b => { save(b, `${cur.id}.png`); $('done').textContent = 'PNG saved, 2400 by 1600.'; }); },
+};
+dlg.addEventListener('click', e => { const d = e.target.dataset?.do; if (d) act[d]({ palette: pal, scale }); }); show();
+</script>
+</body>
+</html>

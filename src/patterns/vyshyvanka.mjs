@@ -1,0 +1,5 @@
+import { cells, grid } from '../shapes.mjs';
+const main = grid(24, 23, (i, j) => { const x = Math.abs(i - 12), y = Math.abs(j - 11), d = x + y; return d === 11 || d === 9 ? 'r' : d === 10 ? '.' : d < 9 ? (x === y && d > 1 ? 'k' : d <= 1 ? 'r' : d === 5 && (x === 0 || y === 0) ? 'r' : d === 6 && Math.abs(x - y) === 4 ? 'r' : '.') : (Math.min(x, 12 - x) === 0 && y > 8 || 12 - x + (11 - y) < 3) ? 'k' : (12 - x) + (11 - y) === 5 ? 'k' : '.'; });
+const edge = grid(24, 4, (i, j) => (i + j) % 4 === 0 ? 'k' : (i - j + 24) % 4 === 0 ? 'r' : '.');
+const rows = ['.'.repeat(24), ...edge, '.'.repeat(24), ...main], draw = cells(rows, { r: 1, k: 2 }, 7, { kind: 'cross' });
+export default { id: 'vyshyvanka', name: 'Vyshyvanka', native: 'Вишиванка', origin: 'Ukraine', region: 'Europe', craft: 'cross-stitch embroidery', make: 'stitch', w: 24 * 7, h: rows.length * 7, palette: ['#f8f4ea', '#c4161c', '#17171a'], about: 'Red and black counted stitches on white linen, worked along sleeves and collars.', source: 'https://en.wikipedia.org/wiki/Vyshyvanka', draw };

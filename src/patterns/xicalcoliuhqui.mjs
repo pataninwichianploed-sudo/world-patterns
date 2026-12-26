@@ -1,0 +1,4 @@
+import { cells } from '../shapes.mjs';
+const a = ['......######', '......#....#', '......#.##.#', '#.....#..#.#', '##....####.#', '###........#', '####.......#', '#####......#', '############'], flip = r => [...r].reverse().join('');
+const rows = [...a, '............', 'dddddddddddd', '............', ...a.map(flip), '............', 'dddddddddddd', '............'], draw = cells(rows, { '#': 1, d: 2 }, 8);
+export default { id: 'xicalcoliuhqui', name: 'Stepped fret', native: 'Xicalcoliuhqui', origin: 'Mitla, Oaxaca, Mexico', region: 'Americas', craft: 'stone mosaic', make: 'lay', w: 12 * 8, h: rows.length * 8, palette: ['#c9643b', '#f3e2c4', '#5b2417'], about: 'A staircase joined to a hook, cut in thousands of small stones on the walls of Mitla.', source: 'https://en.wikipedia.org/wiki/Xicalcoliuhqui', draw };
